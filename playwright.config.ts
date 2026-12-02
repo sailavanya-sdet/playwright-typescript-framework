@@ -17,6 +17,8 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'html',
   use: {
     baseURL: process.env.BASE_URL ?? 'https://www.saucedemo.com',
+    // SauceDemo marks elements with data-test attributes (not data-testid).
+    testIdAttribute: 'data-test',
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
