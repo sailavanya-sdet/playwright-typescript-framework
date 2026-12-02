@@ -23,7 +23,10 @@ export class CartPage {
   }
 
   async expectItemInCart(itemName: string): Promise<void> {
-    await expect(this.page.getByTestId('inventory-item-name')).toContainText(itemName);
+    await expect(this.page).toHaveURL(/cart\.html/);
+    await expect(
+      this.page.getByTestId('inventory-item-name').filter({ hasText: itemName }),
+    ).toHaveCount(1);
   }
 
   async checkout(firstName: string, lastName: string, postalCode: string): Promise<void> {
